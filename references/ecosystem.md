@@ -20,24 +20,10 @@
 | **THE_ULTIMATE_QUESTION_OF_LIFE_THE_UNIVERSE_AND_EVERYTHING** | <https://github.com/WFLing-seaer/THE_ULTIMATE_QUESTION_OF_LIFE_THE_UNIVERSE_AND_EVERYTHING> | 提供常数 `ANSWER`（42），`translator.py` 导入它做随机种子与彩蛋。 |
 | **recheck-python** | <https://github.com/WFLing-seaer/recheck-python> | 正则复杂度检查（`schemas.py` 拒绝过于复杂的 `SRegex`/`SPinyinRegex`）。 |
 
-### 其他相关（非填字引擎本身）
+### 相关词库项目
 
 | 项目 | 地址 | 作用 |
 |---|---|---|
-| **cn2t** | <https://github.com/WFLing-seaer/cn2t> | 中文自然语言时间解析器（独立项目，可与填字的日期/时间词库配合使用）。 |
-| **HongDict** | <https://github.com/WFLing-seaer/HongDict> | 汉听圈词库整合（`word_dict.zlib_csv`、`word_dict_small.pkl`、`tianzi_dict.pkl`），偏机器人旧词库/高速填词，不是填字 Lex 格式。 |
-| **lexicons** | <https://github.com/WFLing-seaer/lexicons> | 词库仓库（与 TianziLexs 同源的 GitHub 版本）。 |
-| **ncatbot** / **Apollo** / **EPW_Project*** / **BlackHistory** / **CMU** / **cdpnetool** / **keymon** / **pyllkb** / **cyber-mosquito-coils** / **List-of-genshin-University** / **shit** | <https://github.com/WFLing-seaer?tab=repositories> | 作者的其他 fork / 个人项目，与填字无直接关系（`cyber-mosquito-coils`、`keymon`、`cdpnetool` 等为小工具）。 |
+| **HongDict** | <https://github.com/WFLing-seaer/HongDict> | 汉听圈旧词库整合（`word_dict.zlib_csv`、`word_dict_small.pkl`、`tianzi_dict.pkl`），不是填字 Lex 格式，仅在找现成词表时可参考。 |
 
-## 本机工作区（如存在）
-
-`C:\Workspace\hantingroup` 下并列着相关仓库（只读参考，不要随意改）：
-
-- `Tianzi\` — 填字引擎（remote：origin = github.com/WFLing-seaer/Tianzi，forgejo = forgejo.hongbot.icu/WFLing/Tianzi）
-- `TianziLexs\` — 词库源文件仓库（586 个词库；`reserved/alias.tsv` 别名表；`compile.py` 需 `--compiler-dir` 指向 `Tianzi\lexloader` 或设 `LEX_COMPILER_DIR`）
-- `hongboticu\` — 薨站源码；`hongbotsite\` 下 `tianzi.py`、`lexicon.py`、`schemas.py`、`ratelimit.py`、`config.py`，根目录 `tianzi_inter.py`、`LLM.md`、`tests/test_site.py`
-- `ZiBlock\` — 积木式填字编辑器（Svelte 5 + Blockly 13）；可把填字文本与积木互转并调用 Tianzi 服务运行，是「结构化书写填字」的参考
-- `tianzi-fastapi\` — 本地的 Tianzi FastAPI 封装尝试（`main.py`、`lexloaders.py`、`phparser.py` 等）
-- `Lexicons\`、`HongZi\`、`duckdb-pinyin\` — 词库/拼音相关数据与工具（`CN_IDS.dssv`、`CN_CHAIZI*.dssv/sptype` 等）
-
-> 线上词库以 tianzi.hongbot.icu 的 `/api/lex/list` 与 `/api/lex/jsonmeta/{name}` 为准；本地 `TianziLexs` 可能落后于线上。引擎行为以线上 API 实测为准，本地 `Tianzi` 克隆可能比部署版本旧（例如 `jsonmeta` 路由在部署版上游存在）。
+> 线上词库以 tianzi.hongbot.icu 的 `/api/lex/list` 与 `/api/lex/jsonmeta/{name}` 为准；引擎行为以线上 API 实测为准（源码仓库的克隆可能比部署版本旧，例如 `jsonmeta` 路由在部署版上游存在）。
