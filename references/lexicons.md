@@ -52,6 +52,7 @@ python scripts/tianzi.py lex test hanting "=2" --col def -n 5
 - 不写 `.列名` 时，输出默认是**第一个 `PlainText` 列**（通常 `main` / `word`）。`[[词库名.列名]]` 可以取任何列（包括 `length`、`拼音`、`def` 等）。
 - `schemas` 列出每个**组**支持哪些查询 schema（上表 `types`）。查询段末尾 `@组名` 可指定用哪个组执行；不指定时引擎在所有组的 schema 里依次尝试。
 - 枚举列（`Enum*` / `EBMP*`）在 `columns[].enummap` 下发可选值：`{值字符串: 内部编码}`。写 `#值#` 时用 **key**（如 `#地级市#`、`#P#`），不是编码；非枚举列该字段为 `null`。`lex meta` 文本输出也会列出每个枚举列的 `#值#`。
+- **读取枚举列**（如 `[[hanting.src]]`、`[[行政区划.type]]`）返回的是枚举值字符串（`enummap` 的 key），不是内部编码。不要在模板里按编码做比较/分支；需要匹配时用 `#值#` 或与 `enummap` 的 key 比较。
 - `schemas[].types` 的类名与语法对应见下表。
 
 ## 2. 查询 DSL 总览
