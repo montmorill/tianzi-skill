@@ -33,7 +33,7 @@ QQ 里发：`不发 填字 <模板>`（多行可加 `-V`，它会去掉单换行
 5. **交付**：给出模板文本；需要预览链接时 `python scripts/tianzi.py url '<模板>'`。
    在 QQ 里发布时，多行模板建议写成 `不发 填字 -V ...`（`-V` 会拼掉单换行及其后的行首空格）。
 
-脚本默认请求 `https://tianzi.hongbot.icu/api/tianzi`，只依赖 Python 标准库；用 `scripts/tianzi.py --help` 看完整命令（`eval` / `check` / `lex` / `insp` / `url`）。下文命令里的 `scripts/tianzi.py` 相对本 skill 目录（已安装到 `~/.claude/skills/tianzi/`，工作区源目录 `C:\Workspace\hantingroup\TianziSkill`）。
+脚本默认请求 `https://tianzi.hongbot.icu/api/tianzi`，只依赖 Python 标准库；用 `scripts/tianzi.py --help` 看完整命令（`eval` / `check` / `lex` / `insp` / `url`）。下文命令里的 `scripts/tianzi.py` 相对本 skill 目录（已安装到 `~/.claude/skills/tianzi/`，工作区源目录 `C:\Workspace\hantingroup\tianzi-skill`）。
 
 ## 语法速查
 
