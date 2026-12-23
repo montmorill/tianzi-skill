@@ -28,9 +28,9 @@ python scripts/tianzi.py lex test hanting "=2" --col def -n 5
     {"name": "word", "type": "PlainTextS", "group": {"词": null}},
     {"name": "length", "type": "Length8", "group": {"词": null}},
     {"name": "id", "type": "PlainText", "group": {"编号": null}},
-    {"name": "category", "type": "Enum8", "group": {"备考建议": null}},
-    {"name": "src", "type": "Enum8", "group": {"来源": null}},
-    {"name": "flag", "type": "Enum8", "group": null},
+    {"name": "category", "type": "Enum8", "group": {"备考建议": null}, "enummap": {"1": 1, "3": 2, "2": 3, "0": 4}},
+    {"name": "src", "type": "Enum8", "group": {"来源": null}, "enummap": {"P": 1, "Y": 2, "H": 3, "W": 4, "L": 5}},
+    {"name": "flag", "type": "Enum8", "group": null, "enummap": {"0": 1, "2": 2, "1": 3}},
     {"name": "pinyin", "type": "Pinyin", "group": {"词": null}},
     {"name": "def", "type": "PlainText", "group": {"解释": null}},
     {"name": "example", "type": "PlainText", "group": {"例句": null}}
@@ -51,6 +51,7 @@ python scripts/tianzi.py lex test hanting "=2" --col def -n 5
 - **`columns[].name` 才是列名**（`[[hanting.def{=2}]]`），中文如 `解释` 是**组名/显示标签**，不是列名；写错列报 E43.2。`group` 为 `null` 表示该列不参与任何查询组；`group: {"组": null}` 表示属于该组且允许组内所有 schema；`{"组": ["SPinyin"]}` 表示只允许列出的 schema。
 - 不写 `.列名` 时，输出默认是**第一个 `PlainText` 列**（通常 `main` / `word`）。`[[词库名.列名]]` 可以取任何列（包括 `length`、`拼音`、`def` 等）。
 - `schemas` 列出每个**组**支持哪些查询 schema（上表 `types`）。查询段末尾 `@组名` 可指定用哪个组执行；不指定时引擎在所有组的 schema 里依次尝试。
+- 枚举列（`Enum*` / `EBMP*`）在 `columns[].enummap` 下发可选值：`{值字符串: 内部编码}`。写 `#值#` 时用 **key**（如 `#地级市#`、`#P#`），不是编码；非枚举列该字段为 `null`。`lex meta` 文本输出也会列出每个枚举列的 `#值#`。
 - `schemas[].types` 的类名与语法对应见下表。
 
 ## 2. 查询 DSL 总览
@@ -106,7 +107,7 @@ python scripts/tianzi.py lex test hanting "=2" --col def -n 5
 | `SPinyinRegex` | `:/正则/` | 对拼音编码做正则（需词库有 `Pinyin` 列）。很少直接使用；用 RE2 风格限制复杂度，见 `schemas.py` 的 `SPinyinRegex`。 |
 | `SWordLength` | `=4` `=<4` `=>4` `=<=4` `=>=4` `=!=4` | 词长 等于 / 小于 / 大于 / 小于等于 / 大于等于 / 不等于。也可用于非「词」列（组里有 PlainText 列即可），如 `[[hanting.def{=2}]]` 的「解释」长度。 |
 | `SPath` | `/路径/*` 或 `/路径/**` | 层级路径查询（需要 ID / parent / name 三列）：`/*` 直接子节点，`/**` 所有后代。例 `[[行政区划{/北京市/**}]]` → 北京市下辖全部节点；`/辽宁省/沈阳市/**`。路径按 `/` 分段精确匹配节点名。 |
-| `SEnum` | `#值#`，排除 `-#值#` | 枚举列精确匹配（列类型 EN*/EBMP*）。值就是源文件里的字符串，如 `#地级市#`。多个枚举列时用 `@组名` 选组。 |
+| `SEnum` | `#值#`，排除 `-#值#` | 枚举列精确匹配（列类型 EN*/EBMP*）。可用值见 jsonmeta 里该列的 `enummap`（key 就是值，如 `#地级市#`、`#P#`）。多个枚举列时用 `@组名` 选组。 |
 | `SPos` | `#起..止` | **行索引**切片（用于「只要前 N 行/某个区间」，常见于通规、平水韵字等）。起止都可省略，如 `#0..3500`、`#..100`、`#3500..`。 |
 | `SRealNum` | `#op数值` | 数值列比较，`op` 可省略（=），支持 `<` `>` `=` `>=` `<=` `!=`，如 `#>0` `#<=10` `#=5` `#!=3`。 |
 | `SRegex` | `/regex/` | RE2 引擎**全匹配**（实际包上 `^…$`），如 `/萌萌.+/`。支持 `\uXXXX`/`\UXXXXXXXX` 转义；过于复杂的正则会被 `recheck` 拒绝（MemoryError）。 |

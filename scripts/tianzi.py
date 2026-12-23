@@ -52,7 +52,7 @@ SCHEMA_HELP = {
     "SPinyinRegex": "拼音正则 :/regex/",
     "SWordLength": "词长 =4 / =<4 / =>4 / =<=4 / =>=4 / =!=4",
     "SPath": "路径 /路径/*（子节点） 或 /路径/**（全部后代）",
-    "SEnum": "枚举 #值#（-#值# 排除）",
+    "SEnum": "枚举 #值#（-#值# 排除；可用值见列上的 enummap）",
     "SPos": "行索引 #起..止（如 #0..3500）",
     "SRealNum": "数值比较 #>数值 #<=数值 #=数值 #!=数值",
     "SRegex": "正则 /regex/（RE2 全匹配）",
@@ -358,7 +358,12 @@ def _fmt_columns(meta: dict) -> tuple[str, list[str]]:
             gtxt = "；".join(parts)
         else:
             gtxt = "-"
-        lines.append(f"  - {c.get('name')} ({c.get('type')})   组：{gtxt}")
+        line = f"  - {c.get('name')} ({c.get('type')})   组：{gtxt}"
+        enummap = c.get("enummap")
+        if isinstance(enummap, dict) and enummap:
+            vals = "、".join(f"#{k}#" for k in enummap)
+            line += f"   枚举：{vals}"
+        lines.append(line)
     return default, lines
 
 
