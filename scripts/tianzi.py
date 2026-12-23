@@ -99,7 +99,7 @@ def _request(method: str, url: str, payload: dict | None = None, *, timeout: flo
                     + (f"\n服务端消息：{detail}" if detail else "")
                 ) from None
             raise ApiError(f"HTTP {e.code} {url}\n{detail}") from None
-        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
             if attempt == 0:
                 time.sleep(1.0)
                 continue
